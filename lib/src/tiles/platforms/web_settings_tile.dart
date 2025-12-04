@@ -87,17 +87,7 @@ class WebSettingsTile extends StatelessWidget {
                         ),
                         child: title ?? Container(),
                       ),
-                      if (value != null)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 4.0),
-                          child: DefaultTextStyle(
-                            style: TextStyle(
-                              color: theme.themeData.tileDescriptionTextColor,
-                            ),
-                            child: value!,
-                          ),
-                        )
-                      else if (description != null)
+                      if (description != null)
                         Padding(
                           padding: const EdgeInsets.only(top: 4.0),
                           child: DefaultTextStyle(
@@ -111,19 +101,16 @@ class WebSettingsTile extends StatelessWidget {
                   ),
                 ),
               ),
-              // if (tileType == SettingsTileType.navigationTile)
-              //   Padding(
-              //     padding:
-              //         const EdgeInsetsDirectional.only(start: 6, end: 15),
-              //     child: IconTheme(
-              //       data: IconTheme.of(context)
-              //           .copyWith(color: theme.themeData.leadingIconsColor),
-              //       child: Icon(
-              //         CupertinoIcons.chevron_forward,
-              //         size: 18 * scaleFactor,
-              //       ),
-              //     ),
-              //   ),
+              if (value != null)
+                Padding(
+                  padding: const EdgeInsets.only(right: 10.0),
+                  child: DefaultTextStyle(
+                    style: TextStyle(
+                      color: theme.themeData.settingsTileTextColor,
+                    ),
+                    child: value!,
+                  ),
+                ),
               if (trailing != null && tileType == SettingsTileType.switchTile)
                 Row(
                   children: [
